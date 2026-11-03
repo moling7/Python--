@@ -1,31 +1,11 @@
-# 进阶：多个装饰器一起使用
-def test1(func):
-    print("我是test1函数")
-
-    def wrapper(*args, **kwargs):
-        print("我是test1追加逻辑")
-        return func(*args, **kwargs)
-
-    return wrapper
-
-
-def test2(func):
-    print("我是test2函数")
-
-    def wrapper(*args, **kwargs):
-        print("我是test2追加逻辑")
-        return func(*args, **kwargs)
-
-    return wrapper
-
-
-@test1
-@test2
-def add(x, y):
-    res = x + y
-    print(f"{x}与{y}相加的结果是{res}")
-    return res
-
-
-result = add(12, 13)
-print(result)
+英台不是女儿身
+因何耳上有环痕
+耳环痕有原因
+梁兄何必起疑云
+村里酬神多庙会
+年年由我扮观音
+梁兄啊
+做文章要专心
+你前程不想想钗裙
+我问心有愧
+从此不敢看观音
