@@ -6,5 +6,5 @@ name = '墨灵'
 gender = '男'
 weight = 60.8
 age = 18
-info = '我叫%-4.2s，我是%2s生，体重是%4.1fkg，年龄是%i岁' % (name, gender, weight, age)
+info = '我叫%-4.2s,我是%2s生,体重是%4.1fkg,年龄是%i岁' % (name, gender, weight, age)
 print(info)

@@ -17,10 +17,9 @@ def monitor():
         try:
             with open("log.txt", "r", encoding="utf-8") as file:
                 lines = sum(1 for _ in file)
-                print(lines)
         except FileNotFoundError:
             lines = 0
-        print(f"我是【守护进程】,log.txt共有{lines}")
+        print(f"我是【守护进程】,log.txt共有{lines}行")
         time.sleep(1)
 
 
@@ -31,7 +30,7 @@ if __name__ == "__main__":
     # 向文件中写入数据
     with open("log.txt", "a", encoding="utf-8") as file:
         for index in range(10):
-            file.write(f"安徽中医药{index+1}\n")
-            file.flush()  # 写在文件里，终端内看不到
+            file.write(f"安徽中医药{index+1}\n")  # 写在文件里，终端内看不到
+            file.flush()
             time.sleep(1)
     print(f"我是主进程{os.getpid()}中的【最后一行】")
