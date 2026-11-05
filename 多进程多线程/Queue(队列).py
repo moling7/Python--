@@ -1,0 +1,92 @@
+# 我们之前学过的list，tuple，dict，他们的特点是：数据想怎么拿就怎么拿
+# 队列（Queue）：一种“先进先出”的数据结构（先放进去的数据，一定会先取出来）
+from multiprocessing import Queue, Process  # 此队列是可以跨进程的
+import time
+
+# from queue import Queue#语法相同，但此种引入不能跨进程
+
+# # 创建一个队列（不限制大小，即：不设置容量上限）
+# q1 = Queue()
+# # 创建一个队列（最多保存三个元素）
+# q2 = Queue(3)
+
+# # 1.使用put方法：往队列里放入数据（入队）
+# q1.put(10)
+# q1.put(20)
+# q1.put(30)
+
+# # 2.使用get方法：从队列里取出数据（出队）
+# value1 = q1.get()
+# value2 = q1.get()
+# value3 = q1.get()
+# print(value1)
+# print(value2)
+# print(value3)
+
+# # 3.empty方法：判断队列是否为空
+# result = q1.empty()
+# print(result)
+
+# # 4.full方法：判断队列是否已满
+# result = q1.full()
+# print(result)
+
+# # 5.qsize方法：获取队列长度
+# q1.put(10)
+# q1.put(20)
+# q1.put(30)
+# result = q1.qsize()
+# print(result)
+
+# # 6.队列具备等待模式
+# q2.put(100)
+# q2.put(200)
+# q2.put(300)
+# print("放入完毕")
+
+# (1).当队列已满，继续put，就会进入等待模式，等别人调用get方法，取走一个元素
+# q2.put(400)
+# print('放入完毕')
+
+# (2).当队列已满，执行：put(元素，timeout=秒数)，就会等待指定秒数
+# q2.put(400,timeout=3)
+# print('放入完毕')
+
+# (3).put_nowait方法：会直接向队列中添加元素，不会进入等待模式，若队列已满，会抛出异常
+# 备注：put_nowait等价于put(元素,block=False)，block的默认值为True
+# q2.put_nowait(400)
+
+# get读多了，也会进入等待模式
+# q2.get(400)
+
+# (1).当队列已空，继续get，就会进入等待模式
+
+# (2).当队列已空，执行get(timeout=秒数)，就会等待指定秒数
+
+# (3).get_nowait方法：会直接读取队列中元素，不会进入等待模式，若队列已空，会抛出异常
+# 备注：get_nowait等价于get(block=False)，block的默认值为True
+
+
+def test(q):
+    time.sleep(3)
+    result = q.get()
+    print("从队列中取出了这个元素", result)
+
+
+# 通过多进程，演示一下：当队列满了以后，再次put会等待，当有人从队列中取出元素后，put会继续
+if __name__ == "__main__":
+    # 创建一个队列，让其最多能保存2个元素
+    q = Queue(2)
+    # put两次，把队列填满
+    q.put("安徽合肥")
+    q.put("安徽中医药大学")
+    print(f"队列是否已满：{q.full()}")
+    # 创建子进程p1
+    p1 = Process(target=test, args=(q,))
+    # 开始子进程p1，让其3秒钟后，从队列中取出一个元素
+    p1.start()
+    print("即将向已满的队列中添加一个元素")
+    q.put("hello")
+    print("目前队列中有的元素是")
+    print(q.get())
+    print(q.get())
