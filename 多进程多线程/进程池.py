@@ -113,7 +113,7 @@ if __name__ == "__main__":
     print("-------end---------")
 
 
-# 使用map方法批量提交任务（注意：map方法是‘阻塞’的，并且得到结果的顺序，与任务分配的顺序是一致的）
+# 5.使用map方法批量提交任务（注意：map方法是‘阻塞’的，并且得到结果的顺序，与任务分配的顺序是一致的）
 def work(n):
     print(f"work正在执行任务{n}-----------{os.getpid()}")
     if n == 1:
@@ -136,7 +136,7 @@ if __name__ == "__main__":
     print("-------end---------")
 
 
-# 使用with：进程池的“自动回收”写法，离开with代码块时自动执行shutdown(wait=True)
+# 6.使用with：进程池的“自动回收”写法，离开with代码块时自动执行shutdown(wait=True)
 def work(n):
     print(f"work正在执行任务{n}-----------{os.getpid()}")
     if n == 1:
