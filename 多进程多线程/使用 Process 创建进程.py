@@ -6,14 +6,14 @@ from multiprocessing import Process
 # 定义一个speak函数，功能是：每隔一秒说话一次（一共说话十次）
 def speak():
     for _ in range(10):
-        print(f"我在说话,进程pid是{os.getpid},我的父进程是{os.getppid}")
+        print(f"我在说话,进程pid是{os.getpid()},我的父进程是{os.getppid()}")
         time.sleep(1)
 
 
 # 定义一个study函数，功能是：每隔一秒学习一次（一共学习十五次）
 def study():
     for _ in range(15):
-        print(f"我在学习,进程pid是{os.getpid},我的父进程是{os.getppid}")
+        print(f"我在学习,进程pid是{os.getpid()},我的父进程是{os.getppid()}")
         time.sleep(1)
 
 

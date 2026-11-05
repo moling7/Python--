@@ -5,14 +5,14 @@ from multiprocessing import Process
 class SpeakProcess(Process):
     def run(self):
         for index in range(10):
-            print(f"我在说话{index}，进程pid是{os.getpid}，我的父进程是{os.getppid}")
+            print(f"我在说话{index}，进程pid是{os.getpid()}，我的父进程是{os.getppid()}")
             time.sleep(1)
 
 
 class StudyProcess(Process):
     def run(self):
         for index in range(10):
-            print(f"我在学习{index}，进程pid是{os.getpid}，我的父进程是{os.getppid}")
+            print(f"我在学习{index}，进程pid是{os.getpid()}，我的父进程是{os.getppid()}")
             time.sleep(1)
 
 

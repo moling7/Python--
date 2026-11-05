@@ -5,13 +5,13 @@ from multiprocessing import Process
 
 def speak():
     for _ in range(10):
-        print(f"我在说话,进程pid是{os.getpid},我的父进程是{os.getppid}")
+        print(f"我在说话,进程pid是{os.getpid()},我的父进程是{os.getppid()}")
         time.sleep(1)
 
 
 def study():
     for _ in range(15):
-        print(f"我在学习,进程pid是{os.getpid},我的父进程是{os.getppid}")
+        print(f"我在学习,进程pid是{os.getpid()},我的父进程是{os.getppid()}")
         time.sleep(1)
 
 
