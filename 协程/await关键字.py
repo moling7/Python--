@@ -1,4 +1,5 @@
 import asyncio
+
 # await关键字的作用：
 # 1.挂起：await会暂停当前协程的执行
 # 2.等待：遇到await关键字，事件循环会立即安排await后面的对象去执行，并等待该对象执行完成，并且可以拿到执行结果
@@ -12,18 +13,25 @@ import asyncio
 #                  此时事件循环拿不到CPU控制权，无法调度循环中的其他任务，不会发生任务切换
 # 3.恢复：当await后的对象执行完毕，事件循环会恢复之前被挂起的协程，该协程会从当时被挂起的位置继续执行，并拿到返回值
 
-#注意点：await后面只能写【可等待的对象】，常见的可等待对象：1.协程对象，2.Future对象，3.Task对象
+
+# 注意点：await后面只能写【可等待的对象】，常见的可等待对象：1.协程对象，2.Future对象，3.Task对象
 async def work():
     print("work开始")
     print("work执行中······")
+    # await去等待一个协程对象(靠asyncio.sleep来返回协程对象)
+    await asyncio.sleep(2)
     print("work结束")
     return "工作结束"
 
-async def main():
-    print('main start')
-    await work()
-    print('main end')
-    return 'main的返回值'
 
-result=asyncio.run(main())
+async def main():
+    print("main start")
+    # await去等待一个协程对象(靠自己去编写协程函数，随后调用该函数来得到协程对象)
+    res = await work()
+    print(res)
+    print("main end")
+    return "main的返回值"
+
+
+result = asyncio.run(main())
 print(result)
