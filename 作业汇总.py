@@ -9,7 +9,9 @@ else:
 x = b + c
 print(f"本月的套餐总费用为{x:.2f}")
 
+
 print("*" * 20)
+
 
 a = int(input("请输入购票人数"))
 list1 = input("请输入每个观众的年龄,年龄间以逗号分隔").split(",")
@@ -29,7 +31,9 @@ if a < 5:
 else:
     print(f"折扣前总价{c}，为实付为{c*0.9}")
 
+
 print("*" * 20)
+
 
 print("账户初始余额为500元")
 a = 500
@@ -58,7 +62,9 @@ while True:
     else:
         print("无效操作")
 
+
 print("*" * 20)
+
 
 y = int(input("请输入一个年份"))
 m = int(input("请输入一个月份"))
@@ -85,7 +91,9 @@ else:
     else:
         print("月份无效")
 
+
 print("*" * 20)
+
 
 row = 1
 for row in range(1, 13):
