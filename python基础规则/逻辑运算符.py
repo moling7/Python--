@@ -7,7 +7,8 @@ print(False and 3 / 0)  # 当左边正确（True）时，运算继续，后续�
 # 规则：如果左边错误，打印出左边，否则打印出右边的值
 # 若参与运算的不是布尔值，Python会转化为布尔值，再进行逻辑运算
 print(2 - 2 and True)
-print('' and False)
+print("" and False)
+print(9 + 7 and False)
 print(3 + 5 and 3 * 6)
 print(True and 3 + 4)
 
@@ -16,7 +17,7 @@ print(True and 3 + 4)
 # 规则：如果左边正确，打印出左边，否则打印出右边的值
 # 若参与运算的不是布尔值，Python会转化为布尔值，再进行逻辑运算
 print(2 - 2 or True)
-print('' or False)
+print("" or False)
 print(3 + 5 or 3 * 6)
 print(True or 3 + 4)
 
