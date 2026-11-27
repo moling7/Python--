@@ -85,7 +85,7 @@ else:
         if m in a:
             print("31天")
         elif m in b:
-            print("40天")
+            print("30天")
         elif m == 2:
             print("28天")
     else:
